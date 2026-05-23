@@ -1,0 +1,7 @@
+/* Custom animations and utilities */
+.group-hover\:visible {
+  visibility: visible;
+}
+.group-hover\:opacity-100 {
+  opacity: 1;
+}

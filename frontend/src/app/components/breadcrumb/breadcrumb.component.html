@@ -1,0 +1,25 @@
+@if (breadcrumbService.items().length > 0) {
+<nav aria-label="Breadcrumb" class="w-full bg-white shadow-sm border-b border-gray-100 flex-none">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <ol class="flex items-center space-x-2 text-sm text-gray-500">
+            @for (item of breadcrumbService.items(); track item.label; let last = $last) {
+            <li class="flex items-center">
+                @if (item.routerLink) {
+                <a [routerLink]="item.routerLink" [attr.aria-current]="last ? 'page' : null"
+                    class="hover:text-brand-primary font-medium transition-colors" [class.text-gray-900]="last">
+                    {{ item.label }}
+                </a>
+                } @else {
+                <span [attr.aria-current]="last ? 'page' : null" class="font-medium" [class.text-gray-900]="last">
+                    {{ item.label }}
+                </span>
+                }
+                @if (!last) {
+                <i class="pi pi-chevron-right text-xs mx-2 text-gray-400"></i>
+                }
+            </li>
+            }
+        </ol>
+    </div>
+</nav>
+}

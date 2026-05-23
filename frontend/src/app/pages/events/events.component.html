@@ -1,0 +1,96 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-extrabold text-brand-dark">Próximos eventos</h1>
+    @if (authService.isAdmin()) {
+    <p-button label="Add new event" icon="pi pi-plus" (onClick)="openNewEvent()"></p-button>
+    }
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    @for (event of events(); track event.id) {
+    <div
+      class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-gray-100 flex flex-col h-full">
+      <div class="relative h-56 w-full group">
+        <img [src]="event.imageUrl" alt="Event"
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+        <div class="absolute top-4 right-4 bg-white px-3 py-2 rounded-lg text-center shadow-md">
+          <div class="text-xs font-bold text-gray-500 uppercase">{{ event.date | date:'MMM' }}</div>
+          <div class="text-xl font-extrabold text-brand-primary leading-tight">{{ event.date | date:'dd' }}</div>
+        </div>
+        @if (authService.isAdmin()) {
+        <div class="absolute top-4 left-4 flex gap-2">
+          <button
+            class="bg-white/90 hover:bg-white text-gray-700 p-2 rounded-full shadow-sm backdrop-blur-sm transition-colors"
+            (click)="editEvent(event)">
+            <i class="pi pi-pencil"></i>
+          </button>
+          <button
+            class="bg-white/90 hover:bg-white text-red-600 p-2 rounded-full shadow-sm backdrop-blur-sm transition-colors"
+            (click)="deleteEvent(event.id)">
+            <i class="pi pi-trash"></i>
+          </button>
+        </div>
+        }
+      </div>
+      <div class="p-6 flex-1 flex flex-col">
+        <h3 class="text-xl font-bold text-gray-900 mb-3">{{ event.title }}</h3>
+        <p class="text-sm text-gray-500 mb-4 flex items-center">
+          <i class="pi pi-map-marker mr-2 text-brand-primary"></i> {{ event.location }}
+        </p>
+        <p class="text-sm text-gray-600 line-clamp-3 mb-6 flex-1">{{ event.description }}</p>
+        <p-button label="Más información" [outlined]="true" styleClass="w-full mt-auto" icon="pi pi-arrow-right"
+          iconPos="right"></p-button>
+      </div>
+    </div>
+    } @empty {
+    <div class="col-span-full text-center py-16 bg-white rounded-xl shadow-sm border border-gray-100">
+      <div class="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i class="pi pi-calendar text-2xl text-gray-400"></i>
+      </div>
+      <h3 class="text-xl font-bold text-gray-900 mb-2">No hay eventos próximos</h3>
+      <p class="text-gray-500">Los eventos se mostrarán aquí cuando estén disponibles.</p>
+    </div>
+    }
+  </div>
+</div>
+<!-- Admin Event Dialog -->
+<p-dialog [header]="editingEvent()?.id ? 'Edit Event' : 'New Event'" [(visible)]="eventDialog" [modal]="true"
+  [style]="{ width: '450px', maxWidth: '95vw' }" styleClass="p-fluid">
+  @if (editingEvent(); as event) {
+  <div class="space-y-4 mt-2">
+    <div class="flex flex-col gap-1">
+      <label class="font-medium text-gray-700">Título *</label>
+      <input pInputText [(ngModel)]="event.title" required autofocus />
+      @if (eventError()) {
+      <small class="text-red-500">{{ eventError() }}</small>
+      }
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="font-medium text-gray-700">Fecha *</label>
+      <input type="date" pInputText [(ngModel)]="event.date" required />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="font-medium text-gray-700">Lugar *</label>
+      <input pInputText [(ngModel)]="event.location" required />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="font-medium text-gray-700">URL de la imagen <span
+          class="text-gray-400 font-normal text-sm">(opcional)</span></label>
+      <input pInputText [(ngModel)]="event.imageUrl" />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="font-medium text-gray-700">Descripción *</label>
+      <textarea pTextarea [(ngModel)]="event.description" required rows="4"></textarea>
+    </div>
+  </div>
+
+  <div class="flex justify-end gap-3 mt-6">
+    <p-button label="Cancelar" [text]="true" severity="secondary" (onClick)="eventDialog.set(false)"></p-button>
+    <p-button label="Guardar evento" icon="pi pi-check" (onClick)="saveEvent()"></p-button>
+  </div>
+  }
+</p-dialog>

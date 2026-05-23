@@ -1,0 +1,159 @@
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="mb-12 text-center">
+    <h1 class="text-4xl font-extrabold text-brand-dark mb-4">Solicitud de adopción</h1>
+    <p class="text-xl text-gray-600">Estás a un paso de cambiar la vida de un animal para siempre.</p>
+  </div>
+
+  <!-- Wizard Progress -->
+  <div class="mb-12 relative">
+    <div class="overflow-hidden h-2 mb-4 text-xs flex rounded-full bg-brand-secondary/30">
+      <div [style.width]="(currentStep() / 3) * 100 + '%'"
+        class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-brand-primary transition-all duration-500">
+      </div>
+    </div>
+    <div class="flex justify-between text-xs font-bold text-gray-500 uppercase tracking-wider">
+      <span [class.text-brand-primary]="currentStep() >= 1">1. Tus datos</span>
+      <span [class.text-brand-primary]="currentStep() >= 2" class="text-center">2. Entorno</span>
+      <span [class.text-brand-primary]="currentStep() === 3" class="text-right">3. Resumen</span>
+    </div>
+  </div>
+
+  <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+    <form [formGroup]="adoptionForm" (ngSubmit)="submitApplication()">
+
+      <!-- Your Info & Animal -->
+      @if (currentStep() === 1) {
+      <div class="space-y-6">
+        <h2 class="text-2xl font-bold text-brand-dark mb-6 border-b pb-4">Información personal</h2>
+
+        <div class="flex flex-col gap-1">
+          <label class="font-medium text-gray-700">Animal que deseas adoptar *</label>
+          <p-select [options]="animalOptions()" formControlName="animalId" optionLabel="label" optionValue="value"
+            placeholder="Selecciona un animal" styleClass="w-full"
+            [class.ng-invalid]="adoptionForm.get('animalId')?.invalid && adoptionForm.get('animalId')?.touched"
+            [class.ng-dirty]="adoptionForm.get('animalId')?.touched"></p-select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="font-medium text-gray-700">Nombre completo *</label>
+          <input pInputText formControlName="fullName" class="w-full"
+            [class.ng-invalid]="adoptionForm.get('fullName')?.invalid && adoptionForm.get('fullName')?.touched" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-1">
+            <label class="font-medium text-gray-700">Correo Electrónico *</label>
+            <input type="email" pInputText formControlName="email" class="w-full"
+              [class.ng-invalid]="adoptionForm.get('email')?.invalid && adoptionForm.get('email')?.touched" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-medium text-gray-700">Teléfono *</label>
+            <input type="tel" pInputText formControlName="phone" class="w-full"
+              [class.ng-invalid]="adoptionForm.get('phone')?.invalid && adoptionForm.get('phone')?.touched" />
+          </div>
+        </div>
+      </div>
+      }
+
+      <!-- Household & Environment -->
+      @if (currentStep() === 2) {
+      <div class="space-y-6">
+        <h2 class="text-2xl font-bold text-brand-dark mb-6 border-b pb-4">Información del Hogar</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-1">
+            <label class="font-medium text-gray-700">Tipo de Propiedad *</label>
+            <p-select [options]="propertyOptions" formControlName="propertyType" optionLabel="label" optionValue="value"
+              placeholder="Selecciona el tipo de propiedad" styleClass="w-full"
+              [class.ng-invalid]="adoptionForm.get('propertyType')?.invalid && adoptionForm.get('propertyType')?.touched"></p-select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-medium text-gray-700">¿Tienes jardín? *</label>
+            <p-select [options]="yesNoOptions" formControlName="gardenAccess" optionLabel="label" optionValue="value"
+              placeholder="Sí o No" styleClass="w-full"
+              [class.ng-invalid]="adoptionForm.get('gardenAccess')?.invalid && adoptionForm.get('gardenAccess')?.touched"></p-select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-1">
+            <label class="font-medium text-gray-700">¿Hay otras mascotas en casa? *</label>
+            <p-select [options]="yesNoOptions" formControlName="otherPets" optionLabel="label" optionValue="value"
+              placeholder="Sí o No" styleClass="w-full"
+              [class.ng-invalid]="adoptionForm.get('otherPets')?.invalid && adoptionForm.get('otherPets')?.touched"></p-select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-medium text-gray-700">Miembros de la familia (edades) *</label>
+            <input pInputText formControlName="householdMembers" class="w-full"
+              placeholder="e.g. 2 adultos, 1 niño (8 años)"
+              [class.ng-invalid]="adoptionForm.get('householdMembers')?.invalid && adoptionForm.get('householdMembers')?.touched" />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="font-medium text-gray-700">Información Adicional</label>
+          <textarea pTextarea formControlName="additionalInfo" rows="3" class="w-full"
+            placeholder="Cuéntanos un poco sobre por qué quieres adoptar..."></textarea>
+        </div>
+      </div>
+      }
+
+      <!-- Review -->
+      @if (currentStep() === 3) {
+      <div class="space-y-6">
+        <h2 class="text-2xl font-bold text-brand-dark mb-6 border-b pb-4">Revisa la Solicitud</h2>
+
+        <div class="bg-gray-50 rounded-xl p-6 border border-gray-100 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <p class="text-sm text-gray-500 font-medium">Nombre</p>
+              <p class="font-bold text-gray-900">{{ reviewData.fullName }}</p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500 font-medium">Contacto</p>
+              <p class="font-bold text-gray-900">{{ reviewData.email }}<br>{{ reviewData.phone }}</p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500 font-medium">Entorno</p>
+              <p class="font-bold text-gray-900">
+                Tipo de propiedad: {{ reviewData.propertyType }}<br>
+                Acceso a jardín: {{ reviewData.gardenAccess ? 'Sí' : 'No' }}
+              </p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500 font-medium">Familia</p>
+              <p class="font-bold text-gray-900">
+                Miembros: {{ reviewData.householdMembers }}<br>
+                Otras mascotas: {{ reviewData.otherPets ? 'Sí' : 'No' }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-brand-primary/10 border border-brand-primary/20 rounded-xl p-4 flex items-start gap-3">
+          <i class="pi pi-info-circle text-brand-primary mt-1"></i>
+          <p class="text-sm text-brand-dark">Al enviar esta solicitud, confirmas que toda la información proporcionada
+            es
+            correcta. Nuestro equipo revisará tu solicitud y se pondrá en contacto contigo en las próximas 48 horas para
+            discutir los siguientes pasos.</p>
+        </div>
+      </div>
+      }
+
+      <!-- Navigation Buttons -->
+      <div class="flex justify-between mt-10 pt-6 border-t border-gray-100">
+        @if (currentStep() > 1) {
+        <p-button label="Volver" icon="pi pi-arrow-left" [outlined]="true" (onClick)="prevStep()"></p-button>
+        } @else {
+        <div></div>
+        }
+
+        @if (currentStep() < 3) { <p-button label="Siguiente" icon="pi pi-arrow-right" iconPos="right"
+          (onClick)="nextStep()"></p-button>
+          } @else {
+          <p-button label="Enviar Solicitud" icon="pi pi-check" type="submit"></p-button>
+          }
+      </div>
+    </form>
+  </div>
+</div>

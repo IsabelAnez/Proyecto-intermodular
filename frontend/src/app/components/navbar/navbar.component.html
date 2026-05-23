@@ -1,0 +1,122 @@
+<nav [class]="navClass()" class="sticky top-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <a class="flex items-center gap-2 cursor-pointer no-underline" routerLink="/">
+        <i class="fa-solid fa-paw text-brand-primary text-2xl"></i>
+        <span class="font-bold text-xl text-brand-primary">Puente Animal</span>
+      </a>
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-6">
+        @if (!authService.isAdmin()) {
+        <a routerLink="/" class="text-gray-700 hover:text-brand-primary font-medium transition-colors">Inicio</a>
+        <a routerLink="/animals" class="text-gray-700 hover:text-brand-primary font-medium transition-colors">Nuestros
+          animales</a>
+        <a routerLink="/events" class="text-gray-700 hover:text-brand-primary font-medium transition-colors">Eventos</a>
+        <div class="relative help-dropdown-container">
+          <button (click)="toggleDesktopHelpDropdown($event)"
+            class="text-gray-700 hover:text-brand-primary font-medium transition-colors flex items-center gap-1">
+            Cómo Ayudar <i class="pi pi-chevron-down text-xs transition-transform"
+              [class.rotate-180]="desktopHelpDropdownOpen()"></i>
+          </button>
+          <div
+            class="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 transition-all duration-200"
+            [class.opacity-100]="desktopHelpDropdownOpen()" [class.visible]="desktopHelpDropdownOpen()"
+            [class.opacity-0]="!desktopHelpDropdownOpen()" [class.invisible]="!desktopHelpDropdownOpen()">
+            <div class="py-1">
+              <a routerLink="/adoption" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                (click)="desktopHelpDropdownOpen.set(false)"><i class="pi pi-home mr-2"></i>Adoptar</a>
+              <a routerLink="/volunteer" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                (click)="desktopHelpDropdownOpen.set(false)"><i class="pi pi-users mr-2"></i>Ser voluntario</a>
+              <a routerLink="/collaborate" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                (click)="desktopHelpDropdownOpen.set(false)"><i class="pi pi-star mr-2"></i>Colaborar</a>
+            </div>
+          </div>
+        </div>
+        } @else {
+        <a routerLink="/admin" class="text-gray-700 hover:text-brand-primary font-medium transition-colors"><i
+            class="pi pi-chart-bar mr-1"></i>Panel de Administrador</a>
+        <a routerLink="/" class="text-gray-700 hover:text-brand-primary font-medium transition-colors"><i
+            class="pi pi-eye mr-1"></i>Vista previa de la web</a>
+        }
+      </div>
+      <!-- Desktop Auth -->
+      <div class="hidden md:flex items-center gap-3">
+        @if (authService.isAuthenticated()) {
+        <span class="text-sm font-medium text-gray-600 bg-gray-100 px-3 py-1 rounded-full uppercase tracking-wider">
+          {{ authService.currentUser()?.name }}
+        </span>
+        <p-button label="Cerrar sesión" icon="pi pi-sign-out" [text]="true" severity="secondary"
+          (onClick)="logout()"></p-button>
+        } @else {
+        <p-button label="Iniciar sesión" [outlined]="true" routerLink="/login"></p-button>
+        <p-button label="Registrarse" routerLink="/register"></p-button>
+        }
+      </div>
+      <!-- Mobile menu button -->
+      <div class="flex items-center md:hidden">
+        <button type="button" class="text-gray-500 hover:text-brand-primary focus:outline-none"
+          (click)="toggleMobileMenu()" aria-label="Toggle menu">
+          <i class="pi text-2xl" [class]="mobileMenuIcon()"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Mobile slide-in panel -->
+  <div class="md:hidden overflow-hidden transition-all duration-300 ease-in-out" [class.max-h-0]="!mobileOpen()"
+    [class.max-h-screen]="mobileOpen()">
+    <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3 bg-white border-t border-gray-100 shadow-inner">
+      @if (!authService.isAdmin()) {
+      <a routerLink="/"
+        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50"
+        (click)="closeMobileMenu()">Inicio</a>
+      <a routerLink="/animals"
+        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50"
+        (click)="closeMobileMenu()">Nuestros animales</a>
+      <a routerLink="/events"
+        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50"
+        (click)="closeMobileMenu()">Eventos</a>
+
+      <button (click)="toggleHelpDropdown()"
+        class="w-full flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50">
+        Cómo Ayudar
+        <i class="pi" [class]="helpChevronIcon()"></i>
+      </button>
+      @if (helpDropdownOpen()) {
+      <div class="pl-6 space-y-1">
+        <a routerLink="/adoption"
+          class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-brand-primary hover:bg-gray-50"
+          (click)="closeMobileMenu()"><i class="pi pi-home mr-2"></i>Adoptar</a>
+        <a routerLink="/volunteer"
+          class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-brand-primary hover:bg-gray-50"
+          (click)="closeMobileMenu()"><i class="pi pi-users mr-2"></i>Ser voluntario</a>
+        <a routerLink="/collaborate"
+          class="block px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-brand-primary hover:bg-gray-50"
+          (click)="closeMobileMenu()"><i class="pi pi-star mr-2"></i>Colaborar</a>
+      </div>
+      }
+      } @else {
+      <a routerLink="/admin"
+        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50"
+        (click)="closeMobileMenu()"><i class="pi pi-chart-bar mr-2"></i>Panel de Administrador</a>
+      <a routerLink="/"
+        class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50"
+        (click)="closeMobileMenu()"><i class="pi pi-eye mr-2"></i>Vista previa de la web</a>
+      }
+      <div class="pt-4 mt-4 border-t border-gray-200">
+        @if (authService.isAuthenticated()) {
+        <span
+          class="ml-auto text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded-full uppercase tracking-wider">{{
+          authService.currentUser()?.name }}</span>
+        <p-button label="Cerrar sesión" icon="pi pi-sign-out" [text]="true" severity="secondary" (onClick)="logout()" />
+        } @else {
+        <div class="flex flex-col gap-2 px-3">
+          <p-button label="Iniciar sesión" [outlined]="true" styleClass="w-full justify-center"
+            (onClick)="closeMobileMenu(); router.navigate(['/login'])"></p-button>
+          <p-button label="Registrarse" styleClass="w-full justify-center"
+            (onClick)="closeMobileMenu(); router.navigate(['/register'])"></p-button>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</nav>

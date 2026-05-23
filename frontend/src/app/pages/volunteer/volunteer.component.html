@@ -1,0 +1,122 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="bg-brand-primary rounded-3xl overflow-hidden mb-12 shadow-lg">
+    <div class="px-8 py-16 md:px-16 md:py-20 text-white flex flex-col items-center text-center relative z-10">
+      <i class="pi pi-users text-6xl mb-6 opacity-80"></i>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">¡Únete a nuestro equipo!</h1>
+      <p class="text-lg md:text-xl text-primary-100 max-w-2xl leading-relaxed">
+        Los voluntarios son el corazón de Puente Animal. Al donar tu tiempo, estás ayudando directamente a los animales
+        en su camino hacia encontrar un hogar para siempre.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <!-- Roles -->
+    <div>
+      <h2 class="text-2xl font-bold text-brand-dark mb-6">Roles de Voluntariado</h2>
+      <p class="text-gray-600 mb-8">Descubre cómo puedes ayudar. Ya sea que te guste ser activo con los perros,
+        prefieras la compañía tranquila de los gatos o disfrutes organizando eventos, tenemos un lugar para ti.</p>
+
+      <p-accordion [multiple]="true">
+        @for (role of roles; track role.title) {
+        <p-accordionpanel [value]="role.title">
+          <p-accordionheader>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-brand-secondary flex items-center justify-center text-brand-primary">
+                <i class="pi {{ role.icon }}"></i>
+              </div>
+              <span class="font-bold text-lg">{{ role.title }}</span>
+            </div>
+          </p-accordionheader>
+          <p-accordioncontent>
+            <p class="text-gray-600 leading-relaxed">{{ role.description }}</p>
+          </p-accordioncontent>
+        </p-accordionpanel>
+        }
+      </p-accordion>
+
+      <div class="mt-12 bg-gray-50 rounded-xl p-6 border border-gray-100">
+        <h3 class="font-bold text-gray-900 mb-2 flex items-center"><i
+            class="pi pi-info-circle mr-2 text-brand-primary"></i> Requisitos</h3>
+        <ul class="space-y-2 text-sm text-gray-600 ml-6 list-disc marker:text-brand-primary">
+          <li>Ser mayor de 18 años (o 16 con consentimiento parental)</li>
+          <li>Asistir a una sesión de orientación obligatoria de 2 horas</li>
+          <li>Comprometerse a al menos 2 horas por semana durante 3 meses</li>
+          <li>Tener un amor y respeto genuinos por los animales</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Application Form -->
+    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+      <h2 class="text-2xl font-bold text-brand-dark mb-6">Solicitud de Voluntariado</h2>
+
+      <form [formGroup]="volunteerForm" (ngSubmit)="submitApplication()" class="space-y-5">
+        <div class="flex flex-col gap-1">
+          <label for="name" class="font-medium text-gray-700">Nombre Completo *</label>
+          <input id="name" type="text" pInputText formControlName="name" class="w-full"
+            [class.ng-invalid]="volunteerForm.get('name')?.invalid && volunteerForm.get('name')?.touched"
+            [class.ng-dirty]="volunteerForm.get('name')?.touched" />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="flex flex-col gap-1">
+            <label for="email" class="font-medium text-gray-700">Correo Electrónico *</label>
+            <input id="email" type="email" pInputText formControlName="email" class="w-full"
+              [class.ng-invalid]="volunteerForm.get('email')?.invalid && volunteerForm.get('email')?.touched"
+              [class.ng-dirty]="volunteerForm.get('email')?.touched" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="phone" class="font-medium text-gray-700">Teléfono *</label>
+            <input id="phone" type="tel" pInputText formControlName="phone" class="w-full"
+              [class.ng-invalid]="volunteerForm.get('phone')?.invalid && volunteerForm.get('phone')?.touched"
+              [class.ng-dirty]="volunteerForm.get('phone')?.touched" />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-medium text-gray-700">Áreas de Interés *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
+            <div class="flex items-center">
+              <p-checkbox inputId="interest-dogs" value="dogs" formControlName="interests"></p-checkbox>
+              <label for="interest-dogs" class="ml-2 text-gray-600">Paseador de perros</label>
+            </div>
+            <div class="flex items-center">
+              <p-checkbox inputId="interest-cats" value="cats" formControlName="interests"></p-checkbox>
+              <label for="interest-cats" class="ml-2 text-gray-600">Cuidadores de gatos</label>
+            </div>
+            <div class="flex items-center">
+              <p-checkbox inputId="interest-events" value="events" formControlName="interests"></p-checkbox>
+              <label for="interest-events" class="ml-2 text-gray-600">Organizadores de eventos</label>
+            </div>
+            <div class="flex items-center">
+              <p-checkbox inputId="interest-admin" value="admin" formControlName="interests"></p-checkbox>
+              <label for="interest-admin" class="ml-2 text-gray-600">Soporte Administrativo</label>
+            </div>
+          </div>
+          @if (volunteerForm.get('interests')?.invalid && volunteerForm.get('interests')?.touched) {
+          <small class="text-red-500">Por favor selecciona al menos un área de interés.</small>
+          }
+        </div>
+
+        <div class="flex flex-col gap-1 mt-4">
+          <label for="availability" class="font-medium text-gray-700">Disponibilidad General *</label>
+          <p-select id="availability" [options]="availabilityOptions" formControlName="availability" optionLabel="label"
+            optionValue="value" placeholder="Selecciona tu disponibilidad" styleClass="w-full"
+            [class.ng-invalid]="volunteerForm.get('availability')?.invalid && volunteerForm.get('availability')?.touched"
+            [class.ng-dirty]="volunteerForm.get('availability')?.touched"></p-select>
+        </div>
+
+        <div class="flex flex-col gap-1 mt-4">
+          <label for="motivation" class="font-medium text-gray-700">¿Por qué quieres ser voluntario? *</label>
+          <textarea id="motivation" pTextarea formControlName="motivation" rows="4" class="w-full"
+            [class.ng-invalid]="volunteerForm.get('motivation')?.invalid && volunteerForm.get('motivation')?.touched"
+            [class.ng-dirty]="volunteerForm.get('motivation')?.touched"></textarea>
+        </div>
+
+        <p-button label="Enviar Solicitud" icon="pi pi-send" type="submit" styleClass="w-full mt-4" size="large"
+          [disabled]="volunteerForm.invalid"></p-button>
+      </form>
+    </div>
+  </div>
+</div>

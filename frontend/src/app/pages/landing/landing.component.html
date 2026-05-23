@@ -1,0 +1,181 @@
+<!-- Hero Section -->
+<section class="relative bg-brand-bg overflow-hidden">
+  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center py-16 px-4 sm:px-6 lg:px-8 gap-12">
+    <div class="lg:w-1/2 z-10 space-y-6">
+      <h1 class="text-4xl tracking-tight font-extrabold text-brand-dark sm:text-5xl md:text-6xl">
+        <span class="block">Encuentra a tu</span>
+        <span class="block text-brand-primary">mejor amigo</span>
+      </h1>
+      <p class="text-base text-gray-600 sm:text-lg sm:max-w-xl md:text-xl">
+        Puente Animal conecta familias que quieren adoptar con animales que buscan un hogar. Ayuda, sé voluntario o
+        colabora para hacer la diferencia hoy mismo.
+      </p>
+      <div class="flex gap-4 pt-4">
+        <p-button label="Adoptar ahora" icon="pi pi-heart" (onClick)="router.navigate(['/animals'])"
+          size="large"></p-button>
+        <p-button label="Cómo ayudar" icon="pi pi-info-circle" [outlined]="true" severity="secondary"
+          (onClick)="router.navigate(['/collaborate'])" size="large"></p-button>
+      </div>
+    </div>
+    <div class="lg:w-1/2 relative h-64 sm:h-72 md:h-96 lg:h-[500px] w-full rounded-2xl overflow-hidden shadow-xl">
+      <img src="https://cdn.pixabay.com/photo/2017/07/31/08/12/dogs-2556820_1280.jpg" alt="Happy dogs playing"
+        class="w-full h-full object-cover">
+    </div>
+  </div>
+</section>
+<!-- Stats Bar -->
+<section class="bg-white py-12 border-y border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-gray-100">
+      <div>
+        <div class="text-4xl font-extrabold text-brand-primary">+1.000</div>
+        <div class="mt-2 text-sm font-medium text-gray-500 uppercase tracking-wide">Animales rescatados</div>
+      </div>
+      <div>
+        <div class="text-4xl font-extrabold text-brand-primary">620</div>
+        <div class="mt-2 text-sm font-medium text-gray-500 uppercase tracking-wide">Adopciones</div>
+      </div>
+      <div>
+        <div class="text-4xl font-extrabold text-brand-primary">350</div>
+        <div class="mt-2 text-sm font-medium text-gray-500 uppercase tracking-wide">Voluntarios</div>
+      </div>
+      <div>
+        <div class="text-4xl font-extrabold text-brand-primary">5</div>
+        <div class="mt-2 text-sm font-medium text-gray-500 uppercase tracking-wide">Años activos</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- How it works -->
+<section class="py-16 bg-brand-secondary/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl font-extrabold text-brand-dark mb-12">Cómo funciona</h2>
+    <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16 relative">
+      <div class="hidden md:block absolute top-12 left-[20%] right-[20%] h-0.5 bg-gray-300 -z-10"></div>
+
+      <div class="flex flex-col items-center max-w-xs bg-white p-6 rounded-xl shadow-sm z-10">
+        <div class="w-24 h-24 rounded-full bg-brand-accent/10 flex items-center justify-center mb-4 text-brand-accent">
+          <i class="pi pi-calendar text-4xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-2">1. Conocer</h3>
+        <p class="text-gray-600">Consulta nuestro catálogo y pide cita para conocer a tus animales favoritos en persona.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center max-w-xs bg-white p-6 rounded-xl shadow-sm z-10">
+        <div
+          class="w-24 h-24 rounded-full bg-brand-primary/10 flex items-center justify-center mb-4 text-brand-primary">
+          <i class="pi pi-file-edit text-4xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-2">2. Solicitar</h3>
+        <p class="text-gray-600">Encontraste un match? Rellena nuestro formulario y comenzamos con el proceso de
+          adopción.</p>
+      </div>
+
+      <div class="flex flex-col items-center max-w-xs bg-white p-6 rounded-xl shadow-sm z-10">
+        <div
+          class="w-24 h-24 rounded-full bg-brand-primary/10 flex items-center justify-center mb-4 text-brand-primary">
+          <i class="pi pi-home text-4xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-2">3. Adoptar</h3>
+        <p class="text-gray-600">Completa la solicitud y lleva a tu nuevo mejor amigo a su nuevo hogar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Featured Animals -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-end mb-8">
+      <h2 class="text-3xl font-extrabold text-brand-dark">Recién llegados</h2>
+      <p-button label="Ver todos" icon="pi pi-arrow-right" iconPos="right" [text]="true"
+        (onClick)="router.navigate(['/animals'])"></p-button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      @for (animal of featuredAnimals(); track animal.id) {
+      <div (click)="router.navigate(['/animals', animal.id])"
+        class="cursor-pointer h-full flex flex-col bg-white shadow-sm hover:shadow-md transition-all overflow-hidden border border-gray-100 rounded-xl group">
+        <!-- Card Image Header -->
+        <div class="relative w-full h-[220px] overflow-hidden">
+          <img [src]="animal.imageUrl" [alt]="animal.name"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div
+            class="absolute top-3 right-3 bg-brand-primary text-white px-3 py-1 rounded-full text-xs font-bold shadow-md z-10 flex items-center gap-1.5">
+            <i [class]="animal.species === 'dog' ? 'fa-solid fa-dog' : 'fa-solid fa-cat'"></i>
+            {{ speciesLabel(animal.species) }}
+          </div>
+        </div>
+        <!-- Card Body -->
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="text-xl font-bold text-gray-900 group-hover:text-brand-primary transition-colors">{{ animal.name
+              }}</h3>
+            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">{{ ageLabel(animal.birthDate) }} • {{
+              genderLabel(animal.gender) }} • {{ sizeLabel(animal.size) }}</span>
+          </div>
+          <p class="text-sm text-gray-600 line-clamp-2 mb-4 flex-1">{{ animal.description }}</p>
+          <div class="flex items-center gap-2 mb-6">
+            <div class="flex text-brand-primary text-sm">
+              @for (i of [1,2,3,4,5]; track i) {
+              <i class="pi" [class.pi-star-fill]="i <= animal.sociability" [class.pi-star]="i > animal.sociability"
+                [class.text-gray-300]="i > animal.sociability"></i>
+              }
+            </div>
+            <span class="text-xs font-medium text-gray-500">{{ sociabilityLabel(animal.sociability) }}</span>
+          </div>
+
+          <p-button label="Conoce a {{animal.name}}" icon="pi pi-heart" styleClass="w-full"
+            (onClick)="$event.stopPropagation(); router.navigate(['/animals', animal.id])"></p-button>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
+<!-- Volunteer Banner -->
+<section class="bg-brand-primary text-white py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+    <h2 class="text-3xl font-extrabold mb-4">¿No puedes adoptar ahora mismo?</h2>
+    <p class="text-lg text-primary-100 mb-8 max-w-2xl">¡Hay muchas otras formas de ayudar! Hazte voluntario, dona o
+      acoge un animal. Cada granito de arena ayuda y salva muchas vidas.</p>
+    <div class="flex gap-4">
+      <p-button label="Hazte voluntario" icon="pi pi-users" severity="secondary"
+        (onClick)="router.navigate(['/volunteer'])" size="large"></p-button>
+      <p-button label="Dona" icon="pi pi-star" [outlined]="true" styleClass="text-white border-white hover:bg-white/10"
+        (onClick)="router.navigate(['/collaborate'])" size="large"></p-button>
+    </div>
+  </div>
+</section>
+
+<!-- Upcoming Events -->
+<section class="py-16 bg-brand-bg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-end mb-8">
+      <h2 class="text-3xl font-extrabold text-brand-dark">Próximos eventos</h2>
+      <p-button label="Ver todos" icon="pi pi-arrow-right" iconPos="right" [text]="true"
+        (onClick)="router.navigate(['/events'])"></p-button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      @for (event of upcomingEvents(); track event.id) {
+      <div
+        class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-gray-100 flex flex-col">
+        <div class="relative h-48 w-full">
+          <img [src]="event.imageUrl" alt="Event" class="w-full h-full object-cover">
+          <div class="absolute top-4 right-4 bg-white px-3 py-2 rounded-lg text-center shadow-md">
+            <div class="text-xs font-bold text-gray-500 uppercase">{{ event.date | date:'MMM' }}</div>
+            <div class="text-xl font-extrabold text-brand-primary leading-tight">{{ event.date | date:'dd' }}</div>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="text-lg font-bold text-gray-900 mb-2">{{ event.title }}</h3>
+          <p class="text-sm text-gray-500 mb-4 flex items-center"><i
+              class="pi pi-map-marker mr-1 text-brand-primary"></i> {{ event.location }}</p>
+          <p class="text-sm text-gray-600 line-clamp-2 mb-4 flex-1">{{ event.description }}</p>
+          <p-button label="Más información" [outlined]="true" styleClass="w-full"
+            (onClick)="router.navigate(['/events'])"></p-button>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>

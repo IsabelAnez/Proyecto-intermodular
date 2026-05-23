@@ -1,0 +1,187 @@
+<div class="flex-1 flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+  @if (animal()) {
+  <div class="bg-white shadow-xl rounded-2xl overflow-hidden flex flex-col lg:flex-row border border-gray-100">
+
+    <!-- Image -->
+    <div class="lg:w-1/2 relative h-96 lg:h-auto min-h-[400px]">
+      <img [src]="animal()?.imageUrl" [alt]="animal()?.name" class="absolute inset-0 w-full h-full object-cover" />
+    </div>
+
+    <!-- Details -->
+    <div class="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-center mb-4">
+          <h1 class="text-4xl font-extrabold text-brand-dark">{{ animal()?.name }}</h1>
+          <span
+            class="px-4 py-1.5 bg-brand-primary/10 text-brand-primary rounded-full text-sm font-bold tracking-wide uppercase flex items-center gap-2">
+            <i [class]="speciesIcon(animal()?.species)"></i>
+            {{ speciesLabel(animal()?.species) }}
+          </span>
+        </div>
+
+        <div class="flex gap-3 mb-8">
+          <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-lg text-sm font-semibold flex items-center">
+            <i [class]="genderIcon(animal()?.gender)" class="mr-2 text-gray-500"></i>
+            {{ genderLabel(animal()?.gender) }}
+          </span>
+          <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-lg text-sm font-semibold flex items-center">
+            <i class="pi pi-arrows-alt mr-2 text-gray-500"></i>
+            {{ sizeLabel(animal()?.size) }}
+          </span>
+          <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-lg text-sm font-semibold flex items-center">
+            <i class="pi pi-clock mr-2 text-gray-500"></i>
+            {{ ageLabel(animal()?.birthDate) }}
+          </span>
+        </div>
+
+        <p class="text-gray-600 text-lg mb-8 leading-relaxed">{{ animal()?.description }}</p>
+
+        <div class="bg-brand-bg rounded-xl p-5 border border-brand-secondary mb-8">
+          <p class="text-sm text-gray-500 font-medium uppercase tracking-wide mb-2">Sociabilidad</p>
+          <div class="flex items-center gap-3">
+            <div class="flex text-brand-primary text-xl">
+              @for (i of [1,2,3,4,5]; track i) {
+              <i class="pi" [class.pi-star-fill]="i <= (animal()?.sociability || 0)"
+                [class.pi-star]="i > (animal()?.sociability || 0)"
+                [class.text-gray-300]="i > (animal()?.sociability || 0)">
+              </i>
+              }
+            </div>
+            <span class="font-bold text-gray-800 text-lg">{{ sociabilityLabel(animal()?.sociability || 0) }}</span>
+          </div>
+        </div>
+      </div>
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 mt-auto pt-6 border-t border-gray-100">
+        @if (authService.isAdmin()) {
+        <p-button label="Editar" icon="pi pi-pencil" [outlined]="true" class="flex-1" styleClass="w-full"
+          (onClick)="openEditModal()"></p-button>
+        <p-button label="Eliminar" icon="pi pi-trash" severity="danger" class="flex-1" styleClass="w-full"
+          (onClick)="deleteAnimal()"></p-button>
+        } @else {
+        <p-button label="Conocer a {{ animal()?.name }}" icon="pi pi-calendar" class="flex-1" styleClass="w-full"
+          (onClick)="handleMeetClick()"></p-button>
+        <p-button label="Adoptar a {{ animal()?.name }}" icon="pi pi-heart" [outlined]="true" class="flex-1"
+          styleClass="w-full" (onClick)="handleAdoptClick()"></p-button>
+        }
+      </div>
+    </div>
+  </div>
+  } @else {
+  <div class="text-center py-20 bg-white rounded-2xl shadow-sm border border-gray-100">
+    <i class="pi pi-spin pi-spinner text-5xl text-brand-primary mb-4"></i>
+    <p class="text-xl text-gray-500">Loading animal details...</p>
+  </div>
+  }
+</div>
+
+<!-- Appointment Modal -->
+<p-dialog header="Pide cita para conocer a {{ animal()?.name }}" [(visible)]="appointmentModalVisible" [modal]="true"
+  [style]="{width: '500px', maxWidth: '95vw'}" styleClass="p-fluid">
+  <div class="mb-4">
+    <p class="text-sm text-gray-600 font-medium">Completa este formulario para programar una cita para conocer a {{
+      animal()?.name
+      }}</p>
+  </div>
+
+  <form [formGroup]="appointmentForm" (ngSubmit)="submitAppointment()" class="space-y-4">
+    <div class="flex flex-col gap-1">
+      <label for="name" class="font-medium text-gray-700">Tu nombre</label>
+      <input id="name" pInputText formControlName="name" class="w-full" />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="email" class="font-medium text-gray-700">Correo electrónico</label>
+      <input id="email" pInputText formControlName="email" class="w-full" />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="appt-phone" class="font-medium text-gray-700">Teléfono *</label>
+      <input id="appt-phone" type="tel" pInputText formControlName="phone" class="w-full"
+        [class.ng-invalid]="appointmentForm.get('phone')?.invalid && appointmentForm.get('phone')?.touched"
+        [class.ng-dirty]="appointmentForm.get('phone')?.touched" placeholder="e.g. 612345678" />
+      @if (appointmentForm.get('phone')?.invalid && appointmentForm.get('phone')?.touched) {
+      <small class="text-red-500">El teléfono es obligatorio (máximo 20 caracteres).</small>
+      }
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex flex-col gap-1">
+        <label for="date" class="font-medium text-gray-700">Fecha preferida *</label>
+        <p-datepicker id="date" formControlName="date" [minDate]="minDate" appendTo="body" styleClass="w-full"
+          [showIcon]="true"></p-datepicker>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="time" class="font-medium text-gray-700">Hora preferida *</label>
+        <p-select id="time" [options]="availableTimeSlots()" formControlName="time" optionLabel="label"
+          optionValue="value" optionDisabled="disabled" placeholder="Elige una hora" appendTo="body"
+          styleClass="w-full"></p-select>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="message" class="font-medium text-gray-700">Mensaje (opcional)</label>
+      <textarea id="message" pTextarea formControlName="message" rows="3" class="w-full"
+        placeholder="¿Alguna pregunta o nota especial?"></textarea>
+    </div>
+
+    <div class="flex justify-end gap-3 mt-6">
+      <p-button label="Cancelar" [outlined]="true" severity="secondary"
+        (onClick)="appointmentModalVisible.set(false)"></p-button>
+      <p-button label="Enviar solicitud" icon="pi pi-send" type="submit"
+        [disabled]="appointmentForm.invalid"></p-button>
+    </div>
+  </form>
+</p-dialog>
+
+<!-- Admin Edit Modal -->
+<p-dialog header="Editar animal" [(visible)]="editModalVisible" [modal]="true"
+  [style]="{width: '500px', maxWidth: '95vw'}" styleClass="p-fluid">
+  @if (editingAnimal()) {
+  <div class="space-y-4 mt-2">
+    <div class="flex flex-col gap-1">
+      <label class="font-medium text-gray-700">Nombre</label>
+      <input pInputText [(ngModel)]="editingAnimal()!.name" />
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Especie</label>
+        <p-select [options]="speciesOptions" [(ngModel)]="editingAnimal()!.species" optionLabel="label"
+          optionValue="value" appendTo="body"></p-select>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Tamaño</label>
+        <p-select [options]="sizeOptions" [(ngModel)]="editingAnimal()!.size" optionLabel="label" optionValue="value"
+          appendTo="body"></p-select>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Fecha de nacimiento</label>
+        <input type="date" pInputText [(ngModel)]="editingAnimal()!.birthDate" />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="font-medium text-gray-700">Sociabilidad (1-5)</label>
+        <input type="number" pInputText [(ngModel)]="editingAnimal()!.sociability" min="1" max="5" />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="font-medium text-gray-700">URL de la imagen</label>
+      <input pInputText [(ngModel)]="editingAnimal()!.imageUrl" />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="font-medium text-gray-700">Descripción</label>
+      <textarea pTextarea [(ngModel)]="editingAnimal()!.description" rows="4"></textarea>
+    </div>
+
+    <div class="flex justify-end gap-3 mt-6">
+      <p-button label="Cancelar" [text]="true" severity="secondary" (onClick)="editModalVisible.set(false)"></p-button>
+      <p-button label="Guardar cambios" icon="pi pi-check" (onClick)="saveEdit()"></p-button>
+    </div>
+  </div>
+  }
+</p-dialog>

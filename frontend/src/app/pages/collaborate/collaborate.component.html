@@ -1,0 +1,113 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="text-center max-w-3xl mx-auto mb-16">
+    <h1 class="text-4xl font-extrabold text-brand-dark mb-4">Colabora Con Nosotros</h1>
+    <p class="text-xl text-gray-600">Tu apoyo nos ayuda a rescatar, sanar y encontrar hogares para los animales
+      necesitados. Cada contribución marca la diferencia.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+    <!-- Financial Donations -->
+    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 bg-brand-primary/10 rounded-full flex items-center justify-center text-brand-primary">
+          <i class="pi pi-credit-card text-2xl"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-900">Donaciones Económicas</h2>
+      </div>
+
+      <div class="flex flex-col items-center text-center gap-6">
+        <img src="logo_teaming_2.png" alt="Teaming" class="w-64 h-32 rounded-2xl object-contain" />
+
+        <div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Apoya Nuestra Misión</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Tu contribución nos ayuda a proporcionar alimentos, atención médica, refugio y amor
+            a los animales necesitados. Usamos Teaming, una plataforma de donación segura donde puedes
+            ayudarnos con solo 1 € al mes.
+          </p>
+        </div>
+
+        <a href="https://www.teaming.net" target="_blank" rel="noopener noreferrer">
+          <p-button label="Dona con Teaming" icon="pi pi-external-link" size="large">
+          </p-button>
+        </a>
+
+        <p class="text-xs text-gray-500">
+          Serás redirigido a nuestra página de Teaming para completar tu donación
+        </p>
+
+      </div>
+    </div>
+
+    <!-- In-kind Donations -->
+    <div>
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 bg-brand-accent/10 rounded-full flex items-center justify-center text-brand-accent">
+          <i class="pi pi-box text-2xl"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-900">Donaciones Materiales</h2>
+      </div>
+
+      <p class="text-gray-600 mb-6">Siempre necesitamos suministros físicos para mantener a nuestros animales
+        cómodos y saludables. Puedes dejar cualquiera de estos artículos en nuestro refugio.</p>
+
+      <div class="grid grid-cols-2 gap-4 mb-8">
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex flex-col items-center text-center">
+          <i class="pi pi-apple text-3xl text-brand-primary mb-2"></i>
+          <h3 class="font-bold text-gray-900">Comida</h3>
+          <p class="text-xs text-gray-500 mt-1">Pienso seco, latas de comida húmeda, leche de fórmula para gatitos</p>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex flex-col items-center text-center">
+          <i class="pi pi-sparkles text-3xl text-brand-primary mb-2"></i>
+          <h3 class="font-bold text-gray-900">Higiene</h3>
+          <p class="text-xs text-gray-500 mt-1">Champú, cepillos, empapadores, arena para gatos</p>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex flex-col items-center text-center">
+          <i class="pi pi-home text-3xl text-brand-primary mb-2"></i>
+          <h3 class="font-bold text-gray-900">Comodidad</h3>
+          <p class="text-xs text-gray-500 mt-1">Mantas, toallas, camas, juguetes</p>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex flex-col items-center text-center">
+          <i class="pi pi-heart text-3xl text-brand-primary mb-2"></i>
+          <h3 class="font-bold text-gray-900">Materiales Médicos</h3>
+          <p class="text-xs text-gray-500 mt-1">Tratamientos antipulgas, desparasitantes, vendas</p>
+        </div>
+      </div>
+
+      <h3 class="font-bold text-gray-900 mb-3">Puntos de Entrega</h3>
+      <ul class="space-y-3">
+        <li class="flex items-start">
+          <i class="pi pi-map-marker text-brand-primary mt-1 mr-3"></i>
+          <div>
+            <p class="font-medium text-gray-900">Refugio Principal</p>
+            <p class="text-sm text-gray-500">Pista de, P.º de Valencia, km 13, 5, 46184 San Antonio de Benagéber,
+              Valencia (Lun-Dom, 9:30am-2:00pm)</p>
+          </div>
+        </li>
+        <li class="flex items-start">
+          <i class="pi pi-map-marker text-brand-primary mt-1 mr-3"></i>
+          <div>
+            <p class="font-medium text-gray-900">Clínica Veterinaria Central</p>
+            <p class="text-sm text-gray-500">Avinguda de la Constitució, 68, bajo izq, La Zaidía, 46009 València,
+              Valencia (Lun-Dom, abierto 24h)</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FAQ Accordion -->
+  <div class="max-w-3xl mx-auto">
+    <h2 class="text-2xl font-bold text-center text-brand-dark mb-8">Preguntas Frecuentes</h2>
+    <p-accordion [multiple]="true">
+      @for (faq of faqs; track faq.question) {
+      <p-accordionpanel [value]="faq.question">
+        <p-accordionheader>{{ faq.question }}</p-accordionheader>
+        <p-accordioncontent>
+          <p class="text-gray-600 m-0">{{ faq.answer }}</p>
+        </p-accordioncontent>
+      </p-accordionpanel>
+      }
+    </p-accordion>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<footer class="bg-brand-dark text-white py-12 mt-auto">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+      <!-- Brand & Tagline -->
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <i class="fa-solid fa-paw text-brand-primary text-2xl"></i>
+          <span class="font-bold text-xl text-brand-primary">Puente Animal</span>
+        </div>
+        <p class="text-gray-400 text-sm mb-4">Conectando familias que quieren adoptar con animales que buscan un
+          hogar desde 2021.</p>
+        <div class="flex gap-4">
+          <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
+            <i class="pi pi-facebook text-xl"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
+            <i class="pi pi-instagram text-xl"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Twitter">
+            <i class="pi pi-twitter text-xl"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="TikTok">
+            <i class="pi pi-tiktok text-xl"></i>
+          </a>
+        </div>
+      </div>
+      <!-- Explore Nav -->
+      <div class="col-span-1">
+        <h3 class="text-lg font-semibold mb-4 text-white">Explora</h3>
+        <ul class="space-y-2">
+          <li><a routerLink="/" class="text-gray-400 hover:text-brand-primary text-sm transition-colors">Inicio</a></li>
+          <li><a routerLink="/animals" class="text-gray-400 hover:text-brand-primary text-sm transition-colors">Nuestros
+              animales</a></li>
+          <li><a routerLink="/events"
+              class="text-gray-400 hover:text-brand-primary text-sm transition-colors">Eventos</a></li>
+        </ul>
+      </div>
+      <!-- Help Us Nav -->
+      <div class="col-span-1">
+        <h3 class="text-lg font-semibold mb-4 text-white">Ayúdanos</h3>
+        <ul class="space-y-2">
+          <li><a routerLink="/adoption"
+              class="text-gray-400 hover:text-brand-primary text-sm transition-colors">Adoptar</a></li>
+          <li><a routerLink="/volunteer"
+              class="text-gray-400 hover:text-brand-primary text-sm transition-colors">Voluntariado</a></li>
+          <li><a routerLink="/collaborate"
+              class="text-gray-400 hover:text-brand-primary text-sm transition-colors">Colaborar</a></li>
+        </ul>
+      </div>
+      <!-- Newsletter -->
+      <div class="col-span-2 md:col-span-1">
+        <h3 class="text-lg font-semibold mb-4 text-white">Mantente Actualizado</h3>
+        <p class="text-gray-400 text-sm mb-4">Suscríbete a nuestro boletín para conocer las últimas historias de
+          adopción y eventos.
+        </p>
+        <form class="flex items-center gap-2" (submit)="$event.preventDefault()">
+          <input type="email" placeholder="Correo electrónico"
+            class="bg-gray-800 text-white border border-gray-700 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-transparent w-full"
+            aria-label="Email address" required>
+          <p-button type="submit" label="Suscribirse" size="small"
+            styleClass="whitespace-nowrap h-[38px] flex items-center justify-center"></p-button>
+        </form>
+      </div>
+    </div>
+    <!-- Copyright -->
+    <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-sm text-gray-500">
+        &copy; {{ today | date:'yyyy' }} Puente Animal. Todos los derechos reservados.
+      </div>
+      <div class="flex gap-4">
+        <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Política de Privacidad</a>
+        <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors">Términos de Servicio</a>
+      </div>
+    </div>
+  </div>
+</footer>
