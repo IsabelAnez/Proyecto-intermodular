@@ -23,7 +23,9 @@ class AdoptionRequestController extends Controller
      */
     public function store(AdoptionRequestRequest $request)
     {
-        $adoptionRequest = AdoptionRequest::create($request->validated());
+        $data = $request->validated();
+        $data['user_id'] = auth()->id();
+        $adoptionRequest = AdoptionRequest::create($data);
         $adoptionRequest->load('animal');
         return new AdoptionRequestResource($adoptionRequest);
     }

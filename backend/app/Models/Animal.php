@@ -18,4 +18,12 @@ class Animal extends Model
         'sociability' => 'integer',
         'birth_date' => 'date',
     ];
+
+    public function appointments() {
+        return $this->hasMany(Appointment::class);
+    }
+
+    public function adoptionRequests() {
+        return $this->hasMany(AdoptionRequest::class);
+    }
 }

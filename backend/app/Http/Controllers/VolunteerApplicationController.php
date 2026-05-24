@@ -21,9 +21,11 @@ class VolunteerApplicationController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(VolunteerApplicationRequest $request)
+public function store(VolunteerApplicationRequest $request)
     {
-        $application = VolunteerApplication::create($request->validated());
+        $data = $request->validated();
+        $data['user_id'] = auth()->id();
+        $application = VolunteerApplication::create($data);
         return new VolunteerApplicationResource($application);
     }
 

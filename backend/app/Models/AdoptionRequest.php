@@ -10,7 +10,7 @@ class AdoptionRequest extends Model
     use HasFactory;
 
     protected $fillable = [
-        'animal_id', 'full_name', 'email', 'phone', 'property_type', 
+        'animal_id', 'user_id', 'full_name', 'email', 'phone', 'property_type',
         'garden_access', 'other_pets', 'household_members', 'additional_info', 'status'
     ];
 

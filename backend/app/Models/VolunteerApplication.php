@@ -10,7 +10,7 @@ class VolunteerApplication extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'email', 'phone', 'interests', 'availability', 'motivation'
+        'user_id', 'name', 'email', 'phone', 'interests', 'availability', 'motivation'
     ];
 
     protected $casts = [

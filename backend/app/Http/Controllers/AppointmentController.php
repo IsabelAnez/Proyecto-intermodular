@@ -24,8 +24,9 @@ class AppointmentController extends Controller
      */
     public function store(AppointmentRequest $request)
     {
-        $appointment = Appointment::create($request->validated());
-        // Load animal relationship before returning resource
+        $data = $request->validated();
+        $data['user_id'] = auth()->id();
+        $appointment = Appointment::create($data);
         $appointment->load('animal');
         return new AppointmentResource($appointment);
     }

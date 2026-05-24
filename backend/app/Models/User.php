@@ -26,4 +26,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function appointments() {
+        return $this->hasMany(Appointment::class);
+    }
+
+    public function adoptionRequests() {
+        return $this->hasMany(AdoptionRequest::class);
+    }
+
+    public function volunteerApplications() {
+        return $this->hasMany(VolunteerApplication::class);
+    }
 }
